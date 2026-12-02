@@ -3,72 +3,546 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Agencia de Marketing</title>
+  <meta name="theme-color" content="#080b18">
+  <meta name="description" content="IDEAPOLIS: marketing digital, tecnología y plataformas PWA para restaurantes. Digitaliza tu operación y haz crecer tu negocio.">
+  <title>IDEAPOLIS | Marketing & Tecnología para Restaurantes</title>
   <style>
-    body { margin:0; font-family: Arial, sans-serif; color:#333; }
-    header { background:#111; color:#fff; padding:20px; display:flex; justify-content:space-between; align-items:center; }
-    header h1 { margin:0; }
-    nav a { color:#fff; margin:0 10px; text-decoration:none; }
-    .hero { background:linear-gradient(135deg,#ff4b2b,#ff416c); color:#fff; padding:100px 20px; text-align:center; }
-    .hero h2 { font-size:40px; margin-bottom:20px; }
-    .hero button { padding:12px 25px; border:none; background:#fff; color:#ff416c; font-weight:bold; cursor:pointer; border-radius:5px; }
-    .section { padding:60px 20px; text-align:center; }
-    .services { display:flex; flex-wrap:wrap; justify-content:center; gap:20px; }
-    .card { background:#f4f4f4; padding:20px; border-radius:10px; width:250px; }
-    .card h3 { margin-top:0; }
-    footer { background:#111; color:#fff; text-align:center; padding:20px; }
+    /* =========================================================
+       IDEAPOLIS — Sitio institucional + SaaS para restaurantes
+       Archivo único: HTML + CSS + JavaScript.
+       Personalización rápida: busca el bloque CONFIGURACIÓN.
+       ========================================================= */
+    :root{
+      --bg:#080b18;--bg2:#0d1225;--panel:#111a31;--panel2:#151f3b;
+      --text:#f6f7ff;--muted:#a8b1cb;--line:rgba(180,195,255,.14);
+      --violet:#8667ff;--cyan:#45d9e8;--pink:#ed70c6;--green:#5de0ad;
+      --radius:22px;--max:1180px;--shadow:0 22px 70px rgba(0,0,0,.34);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:90px}
+    body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;line-height:1.6;overflow-x:hidden}
+    body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-2;background:radial-gradient(circle at 12% 8%,rgba(115,86,255,.18),transparent 28%),radial-gradient(circle at 88% 26%,rgba(48,209,224,.12),transparent 27%),linear-gradient(180deg,#080b18,#0a1020 55%,#080b18)}
+    a{color:inherit;text-decoration:none}
+    button,input,textarea{font:inherit}
+    button,a{-webkit-tap-highlight-color:transparent}
+    .container{width:min(var(--max),calc(100% - 40px));margin:auto}
+    .section{padding:100px 0;position:relative}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;padding:7px 13px;border:1px solid rgba(134,103,255,.35);border-radius:999px;background:rgba(134,103,255,.1);color:#c9bcff;font-size:.76rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+    .eyebrow:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 14px var(--cyan)}
+    h1,h2,h3,p{margin-top:0}
+    h1{font-size:clamp(2.65rem,6.2vw,5.5rem);line-height:1.02;letter-spacing:-.065em;margin:22px 0}
+    h2{font-size:clamp(2rem,4vw,3.35rem);line-height:1.1;letter-spacing:-.045em;margin:18px 0}
+    h3{line-height:1.2}
+    .gradient-text{background:linear-gradient(100deg,#fff 8%,#b9a8ff 48%,#61e6ec 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .lead{font-size:1.08rem;color:var(--muted);max-width:650px}
+    .section-head{max-width:720px;margin:0 auto 48px;text-align:center}
+    .section-head .lead{margin:0 auto}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 21px;border-radius:12px;border:1px solid transparent;font-weight:800;font-size:.94rem;cursor:pointer;transition:.25s ease}
+    .btn-primary{background:linear-gradient(110deg,var(--violet),#6555df);color:#fff;box-shadow:0 10px 30px rgba(115,91,255,.28)}
+    .btn-primary:hover{transform:translateY(-3px);box-shadow:0 15px 38px rgba(115,91,255,.4)}
+    .btn-outline{border-color:var(--line);background:rgba(255,255,255,.035);color:#fff}
+    .btn-outline:hover{border-color:var(--cyan);background:rgba(69,217,232,.08)}
+    .btn-small{padding:11px 16px;font-size:.86rem}
+    .nav-wrap{position:sticky;top:0;z-index:50;background:rgba(8,11,24,.78);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+    .nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:25px}
+    .brand{display:flex;align-items:center;gap:11px;font-size:1.15rem;font-weight:950;letter-spacing:.09em}
+    .brand-mark{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,var(--violet),var(--cyan));display:grid;place-items:center;color:#07101c;font-weight:1000;box-shadow:0 0 25px rgba(104,112,255,.35)}
+    .brand small{display:block;color:#91a0c2;font-size:.55rem;letter-spacing:.22em;margin-top:-4px}
+    .nav-links{display:flex;align-items:center;gap:27px;color:#c0c8dc;font-size:.88rem;font-weight:650}
+    .nav-links a:hover{color:#fff}
+    .nav-actions{display:flex;align-items:center;gap:10px}
+    .menu-btn{display:none;background:none;border:1px solid var(--line);color:white;border-radius:10px;padding:8px 11px;font-size:1.2rem}
+    .hero{padding:94px 0 90px;min-height:690px;display:flex;align-items:center;overflow:hidden}
+    .hero-grid{display:grid;grid-template-columns:1.04fr .96fr;align-items:center;gap:52px}
+    .hero-copy .lead{margin-bottom:29px}
+    .hero-actions{display:flex;gap:13px;flex-wrap:wrap}
+    .hero-proof{display:flex;align-items:center;gap:18px;margin-top:35px;color:#9ca8c4;font-size:.82rem}
+    .proof-dot{width:8px;height:8px;background:var(--green);border-radius:50%;box-shadow:0 0 12px var(--green);display:inline-block;margin-right:7px}
+    .hero-visual{min-height:490px;position:relative;display:grid;place-items:center}
+    .orbit{position:absolute;width:min(100%,500px);aspect-ratio:1;border:1px solid rgba(124,145,255,.2);border-radius:50%;box-shadow:inset 0 0 60px rgba(112,91,255,.08),0 0 80px rgba(75,130,255,.08)}
+    .orbit:before,.orbit:after{content:"";position:absolute;border:1px solid rgba(69,217,232,.17);border-radius:50%;inset:10%}
+    .orbit:after{inset:22%;border-color:rgba(237,112,198,.16)}
+    .dashboard{position:relative;z-index:2;width:min(100%,430px);padding:19px;border:1px solid rgba(180,195,255,.22);border-radius:25px;background:linear-gradient(145deg,rgba(24,34,65,.96),rgba(11,17,36,.96));box-shadow:0 35px 90px rgba(0,0,0,.5),0 0 55px rgba(112,91,255,.18);transform:rotate(-3deg)}
+    .dash-top{display:flex;align-items:center;justify-content:space-between;padding-bottom:17px;border-bottom:1px solid var(--line);font-size:.78rem;color:#c4cce1}
+    .dash-dots{display:flex;gap:5px}.dash-dots i{width:7px;height:7px;border-radius:50%;background:#66708d}
+    .dash-title{font-weight:850;font-size:1.1rem;margin:18px 0 3px}
+    .dash-sub{color:#8f9bb8;font-size:.72rem}
+    .dash-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:11px;margin:17px 0}
+    .stat{padding:14px;border-radius:14px;background:rgba(255,255,255,.045);border:1px solid var(--line)}
+    .stat span{display:block;color:#9ba8c5;font-size:.68rem}.stat strong{display:block;font-size:1.35rem;margin-top:5px}
+    .up{color:var(--green);font-size:.7rem}
+    .chart{height:112px;padding:12px;border-radius:14px;background:rgba(255,255,255,.035);border:1px solid var(--line);display:flex;align-items:end;gap:8px}
+    .chart i{flex:1;border-radius:5px 5px 2px 2px;background:linear-gradient(180deg,var(--cyan),var(--violet));box-shadow:0 0 14px rgba(69,217,232,.15)}
+    .dash-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:15px;color:#aab5cf;font-size:.72rem}
+    .float-chip{position:absolute;z-index:3;padding:13px 16px;border:1px solid var(--line);border-radius:14px;background:rgba(17,26,49,.94);box-shadow:var(--shadow);font-size:.78rem;color:#dce5ff;backdrop-filter:blur(12px)}
+    .float-chip strong{display:block;font-size:1.05rem;color:#fff}
+    .chip-one{top:12%;right:0}.chip-two{bottom:12%;left:0}
+    .trust-strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(255,255,255,.018);padding:22px 0}
+    .trust-inner{display:flex;align-items:center;justify-content:center;gap:clamp(20px,5vw,65px);flex-wrap:wrap;color:#8794b2;font-size:.82rem;font-weight:750;letter-spacing:.08em;text-transform:uppercase}
+    .trust-inner span{display:flex;align-items:center;gap:9px}
+    .trust-inner b{color:#dfe6ff;font-size:1.02rem;letter-spacing:0}
+    .grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+    .feature-card,.service-card,.step-card{border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(145deg,rgba(20,30,57,.82),rgba(12,18,37,.9));padding:27px;transition:.25s}
+    .feature-card:hover,.service-card:hover{transform:translateY(-5px);border-color:rgba(69,217,232,.45);box-shadow:0 18px 45px rgba(0,0,0,.2)}
+    .icon-box{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,rgba(134,103,255,.24),rgba(69,217,232,.14));border:1px solid rgba(134,103,255,.3);font-size:1.35rem;margin-bottom:20px}
+    .feature-card h3,.service-card h3{font-size:1.13rem;margin-bottom:9px}
+    .feature-card p,.service-card p,.step-card p{color:var(--muted);font-size:.91rem;margin-bottom:0}
+    .saas{background:linear-gradient(180deg,transparent,rgba(18,27,53,.56),transparent)}
+    .saas-grid{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}
+    .saas-points{display:grid;gap:15px;margin:28px 0}
+    .saas-point{display:flex;gap:13px;align-items:flex-start;color:#c4cce0}
+    .saas-point b{display:block;color:#fff;margin-bottom:3px}
+    .check{width:25px;height:25px;flex:none;display:grid;place-items:center;border-radius:8px;background:rgba(93,224,173,.13);color:var(--green)}
+    .phone-stage{min-height:460px;display:grid;place-items:center;position:relative}
+    .phone{width:245px;height:440px;padding:10px;border:2px solid #536184;border-radius:34px;background:#080d1d;box-shadow:0 35px 85px rgba(0,0,0,.5),0 0 45px rgba(134,103,255,.16);transform:rotate(5deg);position:relative;z-index:2}
+    .phone-screen{height:100%;border-radius:25px;overflow:hidden;background:#f7f8fc;color:#172033;padding:17px 13px}
+    .phone-notch{width:75px;height:15px;border-radius:0 0 12px 12px;background:#080d1d;margin:-17px auto 15px}
+    .restaurant-cover{height:100px;border-radius:13px;background:linear-gradient(135deg,#ffb56b,#ef6d72 55%,#6c4fd8);padding:13px;color:white;display:flex;align-items:end;font-weight:900;font-size:1.1rem}
+    .phone-label{font-size:.7rem;color:#657087;margin:14px 0 7px;font-weight:750}
+    .food-row{display:flex;align-items:center;gap:9px;padding:8px 0;border-bottom:1px solid #e8eaf0;font-size:.7rem}
+    .food-thumb{width:44px;height:40px;border-radius:9px;background:linear-gradient(135deg,#ffcf82,#e56c54)}
+    .food-row:nth-of-type(2) .food-thumb{background:linear-gradient(135deg,#a9d78c,#3d9a72)}
+    .food-row:nth-of-type(3) .food-thumb{background:linear-gradient(135deg,#f2a3bf,#9a5bc4)}
+    .food-row strong{display:block;font-size:.76rem}.food-row small{color:#7b8497}
+    .food-price{margin-left:auto;font-weight:900}
+    .phone-order{margin-top:14px;background:#6957e8;color:white;text-align:center;padding:10px;border-radius:9px;font-size:.73rem;font-weight:850}
+    .phone-glow{position:absolute;width:330px;height:330px;border-radius:50%;background:rgba(100,91,255,.2);filter:blur(65px)}
+    .services-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+    .service-card{min-height:235px}
+    .service-card .icon-box{font-size:1.25rem}
+    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:step}
+    .step-card{position:relative;padding-top:32px}
+    .step-card:before{counter-increment:step;content:"0" counter(step);font-size:2rem;font-weight:950;letter-spacing:-.06em;color:var(--violet);display:block;margin-bottom:20px}
+    .step-card h3{margin-bottom:8px}
+    /* MEMBRESÍAS: tres columnas en una fila en escritorio */
+    .pricing-section{background:radial-gradient(ellipse at 50% 35%,rgba(107,82,255,.12),transparent 58%)}
+    .billing{display:flex;justify-content:center;align-items:center;gap:13px;margin:-15px 0 42px;flex-wrap:wrap;color:var(--muted);font-size:.88rem;font-weight:750}
+    .billing .active{color:#fff}
+    .switch{width:52px;height:29px;border:0;border-radius:30px;background:var(--violet);padding:4px;cursor:pointer}
+    .switch:after{content:"";display:block;width:21px;height:21px;border-radius:50%;background:#fff;transition:.25s}
+    .switch[aria-pressed="true"]:after{transform:translateX(23px)}
+    .save{font-size:.72rem;color:#7cf0c0;background:rgba(93,224,173,.1);border:1px solid rgba(93,224,173,.2);padding:5px 10px;border-radius:999px}
+    .pricing-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:stretch}
+    .price-card{position:relative;display:flex;flex-direction:column;padding:29px 25px;border:1px solid var(--line);border-radius:21px;background:linear-gradient(155deg,rgba(20,30,57,.96),rgba(10,16,33,.98));min-width:0}
+    .price-card.popular{border:1.5px solid var(--violet);box-shadow:0 15px 55px rgba(112,87,255,.15)}
+    .popular-tag{position:absolute;top:-13px;left:50%;transform:translateX(-50%);white-space:nowrap;padding:5px 13px;border-radius:999px;background:linear-gradient(90deg,var(--violet),#5c9dfb);font-size:.67rem;font-weight:900;letter-spacing:.08em}
+    .plan-name{font-size:1.15rem;font-weight:900;margin:0 0 7px}
+    .plan-desc{font-size:.82rem;color:var(--muted);min-height:47px;margin-bottom:18px}
+    .price-line{display:flex;align-items:baseline;gap:5px;flex-wrap:wrap}
+    .currency{font-size:1.05rem;font-weight:800}
+    .amount{font-size:clamp(2.1rem,3.2vw,2.8rem);font-weight:950;letter-spacing:-.07em;line-height:1.15}
+    .period{font-size:.76rem;color:var(--muted)}
+    .billing-note{font-size:.72rem;color:#8f9bb8;min-height:21px;margin-top:5px}
+    .plan-rule{height:1px;background:var(--line);margin:21px 0}
+    .includes{font-size:.79rem;font-weight:850;margin-bottom:14px}
+    .plan-features{list-style:none;padding:0;margin:0 0 25px;flex:1}
+    .plan-features li{display:flex;gap:9px;color:#c1cbe0;font-size:.79rem;margin:0 0 12px;line-height:1.45}
+    .plan-features li:before{content:"✓";color:var(--green);font-weight:950}
+    .plan-cta{width:100%;margin-top:auto}
+    .pricing-foot{text-align:center;color:#8794b2;font-size:.77rem;margin:26px auto 0;max-width:760px}
+    .faq-list{max-width:820px;margin:auto;display:grid;gap:12px}
+    .faq-item{border:1px solid var(--line);border-radius:14px;background:rgba(18,27,52,.65);overflow:hidden}
+    .faq-q{width:100%;border:0;background:none;color:#fff;text-align:left;padding:19px 21px;font-weight:800;display:flex;justify-content:space-between;gap:15px;cursor:pointer}
+    .faq-a{display:none;padding:0 21px 19px;color:var(--muted);font-size:.9rem}
+    .faq-item.open .faq-a{display:block}
+    .faq-item.open .faq-plus{transform:rotate(45deg)}
+    .faq-plus{color:var(--cyan);font-size:1.3rem;transition:.2s}
+    .contact-box{display:grid;grid-template-columns:1fr .9fr;gap:45px;padding:44px;border:1px solid rgba(134,103,255,.28);border-radius:26px;background:linear-gradient(120deg,rgba(39,36,86,.72),rgba(15,30,52,.88));box-shadow:var(--shadow)}
+    .contact-box .lead{font-size:.98rem}
+    .contact-info{display:grid;gap:15px;margin-top:25px;color:#c6cee1;font-size:.9rem}
+    .contact-info span{display:flex;align-items:center;gap:10px}
+    .contact-form{display:grid;gap:12px}
+    .contact-form label{font-size:.78rem;color:#c3cce0;font-weight:750}
+    .contact-form input,.contact-form textarea,.contact-form select{width:100%;margin-top:6px;border:1px solid var(--line);border-radius:10px;background:rgba(5,10,24,.55);color:#fff;padding:12px 13px;outline:none}
+    .contact-form input:focus,.contact-form textarea:focus,.contact-form select:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(69,217,232,.09)}
+    .contact-form select option{background:#111a31}
+    .contact-form textarea{min-height:95px;resize:vertical}
+    .form-note{font-size:.72rem;color:#8996b4;margin:0}
+    footer{border-top:1px solid var(--line);padding:28px 0;color:#8995b1;font-size:.78rem}
+    .footer-inner{display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap}
+    .footer-links{display:flex;gap:19px;flex-wrap:wrap}
+    .footer-links a:hover{color:#fff}
+    .back-top{position:fixed;right:20px;bottom:20px;z-index:30;width:43px;height:43px;border:1px solid var(--line);border-radius:13px;background:#151f3b;color:#fff;display:grid;place-items:center;opacity:0;pointer-events:none;transition:.2s}
+    .back-top.show{opacity:1;pointer-events:auto}
+    @media(max-width:900px){
+      .nav-links{gap:15px}.hero-grid{gap:20px}.hero-visual{min-height:420px}
+      .grid-3,.services-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .pricing-grid{gap:12px}.price-card{padding:25px 18px}
+      .saas-grid{gap:25px}
+    }
+    @media(max-width:700px){
+      .container{width:min(100% - 30px,var(--max))}
+      .nav{height:68px}.menu-btn{display:block}.nav-actions>.btn{display:none}
+      .nav-links{display:none;position:absolute;top:68px;left:0;right:0;padding:18px 22px 22px;background:rgba(8,11,24,.98);border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start}
+      .nav-links.open{display:flex}
+      .hero{padding:65px 0 55px;min-height:unset}.hero-grid,.saas-grid,.contact-box{grid-template-columns:1fr}
+      .hero-visual{min-height:400px;margin-top:10px}.chip-one{right:0}.chip-two{left:0}
+      .section{padding:72px 0}.section-head{margin-bottom:35px}
+      .grid-3,.services-grid,.steps{grid-template-columns:1fr}
+      .feature-card,.service-card,.step-card{padding:23px}
+      .phone-stage{min-height:420px}
+      .pricing-grid{grid-template-columns:1fr;max-width:480px;margin:auto;gap:24px}
+      .price-card{padding:29px 25px}.price-card.popular{margin-top:8px}
+      .plan-desc{min-height:unset}.amount{font-size:2.8rem}
+      .contact-box{padding:27px 20px;gap:25px}
+      .trust-inner{gap:17px}
+    }
+    @media(min-width:701px) and (max-width:980px){
+      .pricing-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+      .price-card{padding:22px 14px}
+      .plan-features li{font-size:.73rem}
+      .plan-desc{font-size:.76rem}
+      .amount{font-size:2.05rem}
+    }
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
   </style>
 </head>
 <body>
+  <!-- CONFIGURACIÓN: cambia aquí el nombre, correo y WhatsApp de contacto -->
+  <script>
+    const IDEAPOLIS_CONFIG = {
+      brand: "IDEAPOLIS",
+      contactEmail: "",       // Ejemplo: ventas@tudominio.com
+      whatsapp: ""             // Solo números con código de país. Ejemplo: 525512345678
+    };
+  </script>
 
-<header>
-  <h1>MarketingPro</h1>
-  <nav>
-    <a href="#">Inicio</a>
-    <a href="#servicios">Servicios</a>
-    <a href="#nosotros">Nosotros</a>
-    <a href="#contacto">Contacto</a>
-  </nav>
-</header>
-
-<section class="hero">
-  <h2>Impulsa tu negocio al siguiente nivel</h2>
-  <p>Somos expertos en marketing digital, branding y publicidad.</p>
-  <button onclick="alert('Contáctanos ahora')">Contáctanos</button>
-</section>
-
-<section id="servicios" class="section">
-  <h2>Servicios</h2>
-  <div class="services">
-    <div class="card">
-      <h3>SEO</h3>
-      <p>Posicionamos tu web en los primeros resultados de búsqueda.</p>
+  <header class="nav-wrap">
+    <div class="container nav">
+      <a class="brand" href="#inicio" aria-label="IDEAPOLIS inicio">
+        <span class="brand-mark">I</span>
+        <span>IDEAPOLIS<small>MARKETING · DIGITAL · TECHNOLOGY</small></span>
+      </a>
+      <nav class="nav-links" id="mainNav" aria-label="Navegación principal">
+        <a href="#soluciones">Soluciones</a>
+        <a href="#saas">SaaS para restaurantes</a>
+        <a href="#servicios">Marketing</a>
+        <a href="#planes">Membresías</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-primary btn-small" href="#contacto">Hablemos <span>↗</span></a>
+        <button class="menu-btn" id="menuBtn" aria-label="Abrir menú" aria-expanded="false">☰</button>
+      </div>
     </div>
-    <div class="card">
-      <h3>Redes Sociales</h3>
-      <p>Gestionamos tus redes para aumentar tu audiencia.</p>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">Estrategia + tecnología</span>
+          <h1>Tu negocio listo para su <span class="gradient-text">siguiente nivel.</span></h1>
+          <p class="lead">Impulsamos marcas con marketing digital, desarrollo web y tecnología inteligente. Creamos herramientas para que los restaurantes vendan mejor y administren su operación desde cualquier lugar.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#contacto">Impulsa tu negocio <span>↗</span></a>
+            <a class="btn btn-outline" href="#saas">Conoce nuestra plataforma</a>
+          </div>
+          <div class="hero-proof">
+            <span><i class="proof-dot"></i> Soluciones digitales integrales</span>
+            <span>Diseñadas para crecer contigo</span>
+          </div>
+        </div>
+        <div class="hero-visual" aria-label="Vista ilustrativa de un panel de negocio">
+          <div class="orbit"></div>
+          <div class="dashboard">
+            <div class="dash-top"><span>IDEAPOLIS / BUSINESS OVERVIEW</span><span class="dash-dots"><i></i><i></i><i></i></span></div>
+            <div class="dash-title">Resumen de tu negocio</div>
+            <div class="dash-sub">Panel de control · Vista ilustrativa</div>
+            <div class="dash-stats">
+              <div class="stat"><span>Pedidos del periodo</span><strong>248</strong><small class="up">↗ Actividad del negocio</small></div>
+              <div class="stat"><span>Ventas registradas</span><strong>$38.6k</strong><small class="up">MXN · Ejemplo visual</small></div>
+            </div>
+            <div class="chart" aria-hidden="true"><i style="height:30%"></i><i style="height:48%"></i><i style="height:39%"></i><i style="height:65%"></i><i style="height:54%"></i><i style="height:82%"></i><i style="height:72%"></i><i style="height:96%"></i></div>
+            <div class="dash-bottom"><span>Actividad semanal</span><span>Panel de ejemplo ↗</span></div>
+          </div>
+          <div class="float-chip chip-one">PLATAFORMA PWA<strong>Tu restaurante en línea</strong></div>
+          <div class="float-chip chip-two">MARKETING DIGITAL<strong>Una marca que destaca</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="trust-strip">
+      <div class="container trust-inner">
+        <span><b>✦</b> Estrategia digital</span><span><b>⌘</b> Desarrollo web</span><span><b>◈</b> Automatización</span><span><b>↗</b> Crecimiento comercial</span>
+      </div>
     </div>
-    <div class="card">
-      <h3>Publicidad</h3>
-      <p>Campañas efectivas en Google y redes sociales.</p>
+
+    <section class="section" id="soluciones">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Lo que hacemos</span>
+          <h2>Un ecosistema digital para <span class="gradient-text">hacerlo posible.</span></h2>
+          <p class="lead">Integramos creatividad, tecnología y estrategia para resolver necesidades reales de tu negocio.</p>
+        </div>
+        <div class="grid-3">
+          <article class="feature-card"><div class="icon-box">✧</div><h3>Marketing digital</h3><p>Construcción de marca, campañas y contenido para conectar con tus clientes y generar oportunidades.</p></article>
+          <article class="feature-card"><div class="icon-box">⌘</div><h3>Desarrollo web</h3><p>Páginas modernas, rápidas y adaptables que presentan tu negocio y convierten visitas en contactos.</p></article>
+          <article class="feature-card"><div class="icon-box">▣</div><h3>Aplicaciones PWA</h3><p>Experiencias web instalables desde el celular, sin obligar a tus clientes a descargar desde una tienda.</p></article>
+          <article class="feature-card"><div class="icon-box">⚙</div><h3>Automatización</h3><p>Digitaliza tareas y organiza procesos para reducir trabajo manual y tener mayor control.</p></article>
+          <article class="feature-card"><div class="icon-box">◫</div><h3>Sistemas administrativos</h3><p>Herramientas para administrar pedidos, productos, usuarios y operación desde un mismo lugar.</p></article>
+          <article class="feature-card"><div class="icon-box">◎</div><h3>Asesoría tecnológica</h3><p>Te ayudamos a elegir e implementar soluciones alineadas con los objetivos de tu empresa.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section saas" id="saas">
+      <div class="container saas-grid">
+        <div>
+          <span class="eyebrow">Nuestro SaaS para restaurantes</span>
+          <h2>Tu restaurante. Tu menú. <span class="gradient-text">Todo conectado.</span></h2>
+          <p class="lead">Una plataforma PWA pensada para que restaurantes y negocios de comida administren su menú digital y reciban pedidos de forma más organizada.</p>
+          <div class="saas-points">
+            <div class="saas-point"><span class="check">✓</span><div><b>Menú digital personalizable</b><span>Productos, categorías, fotografías, precios y promociones.</span></div></div>
+            <div class="saas-point"><span class="check">✓</span><div><b>Pedidos y gestión</b><span>Consulta y organiza pedidos desde un panel administrativo.</span></div></div>
+            <div class="saas-point"><span class="check">✓</span><div><b>Experiencia PWA</b><span>Acceso desde celular, tablet o computadora con una experiencia adaptable.</span></div></div>
+            <div class="saas-point"><span class="check">✓</span><div><b>Herramientas para crecer</b><span>Promociones, información del negocio y funciones según el plan contratado.</span></div></div>
+          </div>
+          <a class="btn btn-primary" href="#planes">Ver membresías <span>→</span></a>
+        </div>
+        <div class="phone-stage">
+          <div class="phone-glow"></div>
+          <div class="phone">
+            <div class="phone-screen">
+              <div class="phone-notch"></div>
+              <div style="font-size:.68rem;color:#667087;font-weight:800;margin-bottom:8px">MENÚ DIGITAL</div>
+              <div class="restaurant-cover">SABOR & MOMENTOS</div>
+              <div class="phone-label">LO MÁS PEDIDO</div>
+              <div class="food-row"><div class="food-thumb"></div><div><strong>Platillo especial</strong><small>Recomendación de la casa</small></div><span class="food-price">$159</span></div>
+              <div class="food-row"><div class="food-thumb"></div><div><strong>Ensalada fresca</strong><small>Ingredientes frescos</small></div><span class="food-price">$99</span></div>
+              <div class="food-row"><div class="food-thumb"></div><div><strong>Postre de la casa</strong><small>Ideal para compartir</small></div><span class="food-price">$79</span></div>
+              <div class="phone-order">VER MENÚ Y ORDENAR</div>
+              <div style="font-size:.58rem;color:#8b93a5;text-align:center;margin-top:10px">Vista demostrativa · Productos ilustrativos</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="servicios">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Marketing y presencia digital</span>
+          <h2>Haz que tu marca sea <span class="gradient-text">imposible de ignorar.</span></h2>
+          <p class="lead">Creamos una presencia digital coherente: desde la identidad de tu marca hasta la comunicación con tus clientes.</p>
+        </div>
+        <div class="services-grid">
+          <article class="service-card"><div class="icon-box">✳</div><h3>Diseño gráfico y branding</h3><p>Identidad visual, piezas promocionales y materiales para comunicar con personalidad.</p></article>
+          <article class="service-card"><div class="icon-box">▤</div><h3>Contenido para redes</h3><p>Creatividades y comunicación visual para mantener activa tu marca.</p></article>
+          <article class="service-card"><div class="icon-box">⌕</div><h3>Publicidad digital</h3><p>Planeación de campañas y orientación para atraer clientes potenciales.</p></article>
+          <article class="service-card"><div class="icon-box">◇</div><h3>Landing pages</h3><p>Páginas enfocadas en presentar productos, servicios o promociones específicas.</p></article>
+          <article class="service-card"><div class="icon-box">◉</div><h3>Fotografía y material comercial</h3><p>Presentación visual de productos, servicios y experiencias de tu negocio.</p></article>
+          <article class="service-card"><div class="icon-box">↗</div><h3>Estrategia de crecimiento</h3><p>Acciones digitales alineadas con tus metas comerciales y el momento de tu empresa.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Cómo trabajamos</span>
+          <h2>De la idea a la <span class="gradient-text">implementación.</span></h2>
+          <p class="lead">Un proceso claro para construir una solución que tenga sentido para tu negocio.</p>
+        </div>
+        <div class="steps">
+          <article class="step-card"><h3>Conocemos tu negocio</h3><p>Entendemos tus objetivos, necesidades, clientes y procesos actuales.</p></article>
+          <article class="step-card"><h3>Diseñamos la solución</h3><p>Definimos una propuesta de marketing o tecnología con alcance y prioridades claros.</p></article>
+          <article class="step-card"><h3>Implementamos y mejoramos</h3><p>Ponemos en marcha el proyecto y planteamos los siguientes pasos de crecimiento.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section pricing-section" id="planes">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Membresías SaaS</span>
+          <h2>Elige cómo quieres <span class="gradient-text">hacer crecer tu restaurante.</span></h2>
+          <p class="lead">Empieza con lo que necesitas hoy y escala a medida que tu negocio evoluciona.</p>
+        </div>
+        <div class="billing">
+          <span class="active" id="monthlyLabel">Mensual</span>
+          <button class="switch" id="billingSwitch" type="button" aria-label="Cambiar a pago anual" aria-pressed="false"></button>
+          <span id="yearlyLabel">Anual</span>
+          <span class="save">Ahorra con pago anual</span>
+        </div>
+
+        <!-- EDITAR PLANES: cambia nombres, precios y funciones dentro de cada tarjeta.
+             Los precios anuales son el total por 12 meses. -->
+        <div class="pricing-grid">
+          <article class="price-card">
+            <h3 class="plan-name">Esencial</h3>
+            <p class="plan-desc">Para restaurantes que quieren comenzar a vender con un menú digital.</p>
+            <div class="price-line"><span class="currency">$</span><strong class="amount" data-month="399" data-year="3990">399</strong><span class="period">MXN / mes</span></div>
+            <div class="billing-note" data-month-note="Cobro mensual" data-year-note="Cobro anual de $3,990 MXN">Cobro mensual</div>
+            <div class="plan-rule"></div>
+            <div class="includes">Incluye:</div>
+            <ul class="plan-features">
+              <li>Menú digital PWA</li><li>Productos y categorías</li><li>Imágenes y descripciones</li><li>Enlace para compartir</li><li>Pedidos por WhatsApp</li><li>Panel básico de administración</li><li>Soporte estándar</li>
+            </ul>
+            <a class="btn btn-outline plan-cta choose-plan" href="#contacto" data-plan="Esencial">Elegir Esencial</a>
+          </article>
+
+          <article class="price-card popular">
+            <span class="popular-tag">MÁS ELEGIDO</span>
+            <h3 class="plan-name">Profesional</h3>
+            <p class="plan-desc">Para restaurantes que buscan organizar pedidos y potenciar su operación.</p>
+            <div class="price-line"><span class="currency">$</span><strong class="amount" data-month="699" data-year="6990">699</strong><span class="period">MXN / mes</span></div>
+            <div class="billing-note" data-month-note="Cobro mensual" data-year-note="Cobro anual de $6,990 MXN">Cobro mensual</div>
+            <div class="plan-rule"></div>
+            <div class="includes">Todo lo de Esencial, más:</div>
+            <ul class="plan-features">
+              <li>Panel de pedidos avanzado</li><li>Promociones y combos</li><li>Gestión de zonas y tarifas</li><li>Usuarios y permisos</li><li>Reportes de ventas</li><li>Personalización visual</li><li>Soporte prioritario</li>
+            </ul>
+            <a class="btn btn-primary plan-cta choose-plan" href="#contacto" data-plan="Profesional">Elegir Profesional</a>
+          </article>
+
+          <article class="price-card">
+            <h3 class="plan-name">Empresarial</h3>
+            <p class="plan-desc">Para negocios con mayor operación y necesidades de administración.</p>
+            <div class="price-line"><span class="currency">$</span><strong class="amount" data-month="1199" data-year="11990">1,199</strong><span class="period">MXN / mes</span></div>
+            <div class="billing-note" data-month-note="Cobro mensual" data-year-note="Cobro anual de $11,990 MXN">Cobro mensual</div>
+            <div class="plan-rule"></div>
+            <div class="includes">Todo lo de Profesional, más:</div>
+            <ul class="plan-features">
+              <li>Herramientas multi-sucursal</li><li>Configuraciones avanzadas</li><li>Administración centralizada</li><li>Integraciones sujetas a evaluación</li><li>Capacitación inicial</li><li>Acompañamiento especializado</li><li>Funciones según alcance contratado</li>
+            </ul>
+            <a class="btn btn-outline plan-cta choose-plan" href="#contacto" data-plan="Empresarial">Solicitar propuesta</a>
+          </article>
+        </div>
+        <p class="pricing-foot">Precios de demostración, editables y no vinculados todavía a un sistema de cobro. Las funciones finales, límites de uso, impuestos y condiciones deberán definirse antes de publicar las membresías.</p>
+      </div>
+    </section>
+
+    <section class="section" id="preguntas">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Preguntas frecuentes</span>
+          <h2>Resolvemos tus <span class="gradient-text">dudas.</span></h2>
+        </div>
+        <div class="faq-list">
+          <div class="faq-item"><button class="faq-q" type="button">¿Qué es una aplicación PWA?<span class="faq-plus">+</span></button><div class="faq-a">Es una aplicación web que puede instalarse en dispositivos compatibles desde el navegador. No requiere necesariamente publicarse en una tienda de aplicaciones.</div></div>
+          <div class="faq-item"><button class="faq-q" type="button">¿Necesito conocimientos técnicos?<span class="faq-plus">+</span></button><div class="faq-a">No. La plataforma está pensada para que puedas administrar la información de tu negocio desde un panel, de acuerdo con las funciones de tu plan.</div></div>
+          <div class="faq-item"><button class="faq-q" type="button">¿Puedo cambiar de plan después?<span class="faq-plus">+</span></button><div class="faq-a">La estructura de membresías contempla diferentes niveles. Las condiciones para cambiar de plan deberán confirmarse al contratar el servicio.</div></div>
+          <div class="faq-item"><button class="faq-q" type="button">¿Los precios ya incluyen pagos en línea?<span class="faq-plus">+</span></button><div class="faq-a">No. Los precios mostrados son de ejemplo y esta página todavía no está conectada a una pasarela de pago ni al panel maestro de IDEAPOLIS.</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contacto">
+      <div class="container">
+        <div class="contact-box">
+          <div>
+            <span class="eyebrow">Hablemos de tu proyecto</span>
+            <h2>La siguiente gran idea de tu negocio <span class="gradient-text">empieza aquí.</span></h2>
+            <p class="lead">Cuéntanos qué necesitas. Podemos ayudarte a definir una estrategia digital o encontrar el plan adecuado para tu restaurante.</p>
+            <div class="contact-info">
+              <span>✦ Marketing y desarrollo digital</span>
+              <span>✦ Plataforma PWA para restaurantes</span>
+              <span>✦ Soluciones para negocios que quieren crecer</span>
+            </div>
+          </div>
+          <form class="contact-form" id="contactForm">
+            <label>Nombre<input name="nombre" type="text" placeholder="Tu nombre" required></label>
+            <label>Correo electrónico<input name="correo" type="email" placeholder="tucorreo@ejemplo.com" required></label>
+            <label>¿Qué servicio te interesa?
+              <select name="plan" id="selectedPlan">
+                <option value="Quiero información">Quiero información</option>
+                <option value="Esencial">Membresía Esencial</option>
+                <option value="Profesional">Membresía Profesional</option>
+                <option value="Empresarial">Membresía Empresarial</option>
+                <option value="Marketing digital">Marketing digital</option>
+                <option value="Desarrollo web">Desarrollo web</option>
+                <option value="Otro proyecto">Otro proyecto</option>
+              </select>
+            </label>
+            <label>Cuéntanos brevemente<textarea name="mensaje" placeholder="Describe tu negocio o proyecto..."></textarea></label>
+            <button class="btn btn-primary" type="submit">Preparar solicitud <span>↗</span></button>
+            <p class="form-note" id="formNote">El formulario preparará un mensaje. Configura tu correo o WhatsApp en el bloque CONFIGURACIÓN para recibir solicitudes.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <a class="brand" href="#inicio"><span class="brand-mark">I</span><span>IDEAPOLIS<small>MARKETING · DIGITAL · TECHNOLOGY</small></span></a>
+      <div>© <span id="year"></span> IDEAPOLIS. Todos los derechos reservados.</div>
+      <div class="footer-links"><a href="#soluciones">Soluciones</a><a href="#planes">Membresías</a><a href="#contacto">Contacto</a></div>
     </div>
-  </div>
-</section>
+  </footer>
+  <a class="back-top" id="backTop" href="#inicio" aria-label="Volver arriba">↑</a>
 
-<section id="nosotros" class="section">
-  <h2>Sobre Nosotros</h2>
-  <p>Somos una agencia creativa dedicada a hacer crecer marcas mediante estrategias innovadoras.</p>
-</section>
+  <script>
+    // Menú móvil
+    const menuBtn = document.getElementById('menuBtn');
+    const mainNav = document.getElementById('mainNav');
+    menuBtn.addEventListener('click', () => {
+      const opened = mainNav.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(opened));
+      menuBtn.textContent = opened ? '×' : '☰';
+    });
+    mainNav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      mainNav.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded','false');
+      menuBtn.textContent = '☰';
+    }));
 
-<section id="contacto" class="section">
-  <h2>Contacto</h2>
-  <p>Email: contacto@marketingpro.com</p>
-  <p>Tel: +52 55 1234 5678</p>
-</section>
+    // Selector mensual/anual. Los precios anuales son totales por 12 meses.
+    let yearlyMode = false;
+    const billingSwitch = document.getElementById('billingSwitch');
+    function updateBilling(){
+      document.querySelectorAll('.amount').forEach(el => {
+        const raw = yearlyMode ? el.dataset.year : el.dataset.month;
+        el.textContent = Number(raw).toLocaleString('es-MX');
+      });
+      document.querySelectorAll('.period').forEach(el => el.textContent = yearlyMode ? 'MXN / año' : 'MXN / mes');
+      document.querySelectorAll('.billing-note').forEach(el => el.textContent = yearlyMode ? el.dataset.yearNote : el.dataset.monthNote);
+      document.getElementById('monthlyLabel').classList.toggle('active',!yearlyMode);
+      document.getElementById('yearlyLabel').classList.toggle('active',yearlyMode);
+      billingSwitch.setAttribute('aria-pressed',String(yearlyMode));
+      billingSwitch.setAttribute('aria-label',yearlyMode ? 'Cambiar a pago mensual' : 'Cambiar a pago anual');
+    }
+    billingSwitch.addEventListener('click',()=>{yearlyMode=!yearlyMode;updateBilling();});
 
-<footer>
-  <p>© 2026 MarketingPro - Todos los derechos reservados</p>
-</footer>
+    // Selección de plan: rellena el selector del formulario.
+    document.querySelectorAll('.choose-plan').forEach(link => {
+      link.addEventListener('click', () => {
+        document.getElementById('selectedPlan').value = link.dataset.plan;
+      });
+    });
 
+    // Acordeón de preguntas frecuentes
+    document.querySelectorAll('.faq-q').forEach(button => {
+      button.addEventListener('click',()=>button.parentElement.classList.toggle('open'));
+    });
+
+    // Contacto: abre WhatsApp si se configuró; si no, abre el cliente de correo configurado.
+    document.getElementById('contactForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      const data = new FormData(this);
+      const message = [
+        'Hola, quiero información de IDEAPOLIS.',
+        'Nombre: '+data.get('nombre'),
+        'Correo: '+data.get('correo'),
+        'Interés: '+data.get('plan'),
+        'Mensaje: '+(data.get('mensaje') || 'Sin mensaje adicional')
+      ].join('\n');
+      const config = window.IDEAPOLIS_CONFIG || {};
+      if(config.whatsapp){
+        window.open('https://wa.me/'+config.whatsapp+'?text='+encodeURIComponent(message),'_blank','noopener');
+      }else if(config.contactEmail){
+        window.location.href='mailto:'+config.contactEmail+'?subject='+encodeURIComponent('Solicitud desde IDEAPOLIS')+'&body='+encodeURIComponent(message);
+      }else{
+        document.getElementById('formNote').textContent='Antes de recibir solicitudes, configura contactEmail o whatsapp en IDEAPOLIS_CONFIG al inicio del archivo.';
+        document.getElementById('formNote').style.color='#7cf0c0';
+      }
+    });
+
+    // Año y botón volver arriba
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const backTop = document.getElementById('backTop');
+    window.addEventListener('scroll',()=>backTop.classList.toggle('show',window.scrollY>500));
+  </script>
 </body>
 </html>
